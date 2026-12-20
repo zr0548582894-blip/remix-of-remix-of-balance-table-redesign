@@ -1,4 +1,4 @@
 # Current work
-- [x] Create a dimensional illustrated desk matching the existing scenes.
-- [x] Integrate the desk with readable, working schedule controls and verify it.
-- [x] Deliver a new standalone HTML version.
+- [x] Integrate both timetables into the desk with a shared perspective, paper texture and soft contact shadows.
+- [x] Refine the desk controls, equipment panel and result presentation without changing planner logic.
+- [x] Check proposal, locks, approval and reset on desktop, plus phone readability.

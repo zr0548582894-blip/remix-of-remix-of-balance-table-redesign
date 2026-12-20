@@ -1898,6 +1898,47 @@ body{font-family:Heebo,"Noto Sans Hebrew",Arial,sans-serif} .font-display{font-f
 @media(max-width:1000px){#demo .story-desk-stage{padding:11% 8% 20%;}#demo .story-desk-stage>.grid{gap:16px;}#demo .planner-sheet{padding-inline:10px;}}
 @media(max-width:700px){#demo h3{font-size:34px;}#demo .planner-story-header,#demo>p{padding-inline:8px;}#demo .story-desk-stage{padding:100px 24px 110px;}#demo .story-desk-scene{object-fit:cover;object-position:center;}#demo .story-desk-stage>.grid{grid-template-columns:1fr;gap:24px;}#demo .story-desk-stage>.mb-5{gap:9px;}#demo .story-desk-stage>.mb-5>span{width:100%;margin:0;}#demo .planner-sheet{transform:rotate(.5deg);padding-inline:12px;}#demo .planner-sheet[aria-label="אחרי"]{transform:rotate(-.5deg);}#demo .planner-empty{min-height:270px;transform:rotate(-1deg);}#demo .planner-supplies{margin-inline:8px;}#demo .mt-8.grid.border-t{margin-inline:8px;}#demo .lesson-note{font-size:11px;}}
 @media(prefers-reduced-motion:reduce){#demo *{transition:none!important;}}
+/* Timetables share the desk's plane, light and material. */
+#demo.planner-notebook{--paper:oklch(.969 .028 85);--paper-edge:oklch(.79 .043 75);--stage-shadow:oklch(.40 .052 65);--print-rule:color-mix(in oklab,var(--ink) 13%,transparent);--paper-grain:repeating-linear-gradient(17deg,transparent 0 2px,color-mix(in oklab,var(--paper-edge) 5%,transparent) 2px 3px);}
+#demo .planner-story-header{padding:8px 22px 0;align-items:end;}
+#demo .planner-title-copy>p{background:none;padding:0;letter-spacing:.08em;font-size:11px;color:var(--soft-ink);}
+#demo h3{font-size:clamp(32px,4vw,46px);letter-spacing:-.025em;}
+#demo>p{margin:12px 0 22px;line-height:1.85;}
+#demo .story-desk-stage{padding:18% 10% 24%;min-height:650px;}
+#demo .story-desk-scene{border-radius:22px;}
+#demo .story-desk-stage>.mb-5{position:absolute;top:7%;inset-inline:10%;gap:10px;margin:0;}
+#demo .story-desk-stage>.mb-5>button{transition:box-shadow .2s,background .2s;}
+#demo .story-desk-stage>.mb-5>button:first-child{border-radius:7px;box-shadow:0 2px 2px color-mix(in oklab,var(--stage-shadow) 25%,transparent);font-size:13px;padding:11px 16px;}
+#demo .story-desk-stage>.mb-5>button:first-child:hover{background:color-mix(in oklab,var(--action) 88%,var(--ink));box-shadow:0 3px 6px color-mix(in oklab,var(--stage-shadow) 25%,transparent);}
+#demo .story-desk-stage>.mb-5>button:nth-child(2){border-radius:7px;background:color-mix(in oklab,var(--paper) 82%,transparent);border-color:var(--print-rule);padding:10px 12px;}
+#demo .story-desk-stage>.mb-5>span{background:color-mix(in oklab,var(--paper) 85%,transparent);border:1px solid var(--print-rule);border-radius:5px;font-size:11px;padding:8px 10px;}
+#demo .story-desk-stage>.grid{gap:22px;align-items:stretch;transform:perspective(1800px) rotateX(12deg) rotateZ(3deg) skewX(-2deg);transform-origin:50% 60%;}
+#demo .planner-sheet,#demo .planner-empty{transform:none;border:1px solid color-mix(in oklab,var(--paper-edge) 55%,transparent);border-radius:2px;background-color:var(--paper);background-image:var(--paper-grain),linear-gradient(120deg,color-mix(in oklab,var(--surface) 22%,transparent),transparent 55%,color-mix(in oklab,var(--stage-shadow) 5%,transparent));box-shadow:0 1px 1px color-mix(in oklab,var(--stage-shadow) 38%,transparent),1px 3px 4px color-mix(in oklab,var(--stage-shadow) 20%,transparent),4px 9px 12px color-mix(in oklab,var(--stage-shadow) 12%,transparent);}
+#demo .planner-sheet{padding:17px 12px 12px;}
+#demo .planner-sheet[aria-label="אחרי"]{transform:none;border-color:color-mix(in oklab,var(--paper-edge) 55%,transparent);}
+#demo .planner-sheet::after{display:none;}
+#demo .planner-sheet::before{font-size:9px;letter-spacing:.04em;margin-bottom:5px;opacity:.8;}
+#demo .planner-sheet h4{font-size:23px;border-color:var(--print-rule);padding-bottom:9px;margin-bottom:12px;}
+#demo .planner-sheet>.grid:first-of-type{background:var(--print-rule);border-color:var(--print-rule);border-radius:0;gap:1px;}
+#demo .planner-sheet>.grid:first-of-type>div:nth-child(-n+5){background:var(--paper);font-size:11px;padding:6px 0;color:var(--ink);}
+#demo .planner-sheet>.grid:first-of-type>div:nth-child(n+6){background:var(--print-rule);}
+#demo .lesson-note{background-color:color-mix(in oklab,var(--paper) 52%,var(--subject-tone));background-image:var(--paper-grain);height:38px;min-height:38px;border:1px solid transparent;border-radius:0;font-size:11px;padding:5px 1px;color:var(--ink);}
+#demo .lesson-note[aria-pressed="true"],#demo .lesson-note.border-foreground{border-color:color-mix(in oklab,var(--action) 65%,transparent);padding-top:8px;}
+#demo .lesson-note.border-accent{border:1px solid var(--highlight);box-shadow:inset 0 -2px var(--highlight);}
+#demo .planner-sheet>.grid:nth-of-type(2){border-color:var(--print-rule);margin-top:13px;padding-top:10px;}
+#demo .planner-load-books{width:35%;border-radius:1px;box-shadow:none;background-color:color-mix(in oklab,var(--action) 53%,var(--paper));background-image:repeating-linear-gradient(to top,transparent 0 9px,var(--paper) 9px 10px);}
+#demo .planner-load-books.bg-accent{background-color:color-mix(in oklab,var(--highlight) 70%,var(--paper));}
+#demo .planner-empty{min-height:340px;padding:24px 19px;gap:16px;background-image:var(--paper-grain),repeating-linear-gradient(to bottom,transparent 0 27px,var(--print-rule) 27px 28px);}
+#demo .planner-empty::before{font-size:23px;line-height:1.4;max-width:200px;}
+#demo .planner-story-picture{width:128px;height:112px;border-radius:0;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse at center, var(--ink) 44%,transparent 72%);}
+#demo .planner-supplies{margin-inline:22px;background-image:var(--paper-grain);border-radius:8px;box-shadow:0 2px 5px color-mix(in oklab,var(--stage-shadow) 8%,transparent);padding:22px;}
+#demo .planner-supplies>div:first-child>ul>li{background:color-mix(in oklab,var(--paper-edge) 9%,var(--paper));border-radius:6px;padding:10px;}
+#demo .planner-supplies input{border-radius:5px;background:color-mix(in oklab,var(--surface) 55%,var(--paper));border-color:var(--print-rule);}
+#demo .mt-8.grid.border-t{background-image:var(--paper-grain);border-radius:8px;border-inline-start:3px solid var(--action);box-shadow:0 2px 5px color-mix(in oklab,var(--stage-shadow) 8%,transparent);}
+#demo .mt-8.grid.border-t button{border-radius:7px;}
+@media(max-width:1000px) and (min-width:701px){#demo .story-desk-stage{padding:19% 8% 24%;}#demo .story-desk-stage>.mb-5{inset-inline:8%;}#demo .story-desk-stage>.grid{gap:16px;}#demo .planner-sheet{padding-inline:9px;}}
+@media(max-width:700px){#demo .planner-story-header{padding-inline:10px;align-items:start;}#demo>p{padding-inline:10px;font-size:13px;}#demo .story-desk-stage{padding:130px 26px 100px;min-height:0;}#demo .story-desk-scene{object-fit:fill;border-radius:14px;}#demo .story-desk-stage>.mb-5{top:30px;inset-inline:26px;gap:8px;}#demo .story-desk-stage>.mb-5>span{width:auto;margin:0;}#demo .story-desk-stage>.grid{grid-template-columns:1fr;gap:22px;transform:none;}#demo .planner-sheet,#demo .planner-sheet[aria-label="אחרי"],#demo .planner-empty{transform:none;}#demo .planner-sheet{padding:15px 10px;}#demo .lesson-note{font-size:11px;min-height:40px;height:40px;}#demo .planner-empty{min-height:240px;padding:22px 18px;gap:12px;}#demo .planner-story-picture{width:106px;height:90px;}#demo .planner-supplies{margin-inline:10px;padding:16px;}#demo .mt-8.grid.border-t{margin-inline:10px;}}
+
 </style></head><body><div id="root"></div><script>/*
  React v16.0.0
  react.production.min.js
@@ -2463,7 +2504,7 @@ function Sheet({ title, schedule, loads, scale, moved, onToggleLock, }) {
                 const subject = (0, smartbag_1.subjectById)(lesson.subject);
                 const isMoved = moved?.has(lesson.id) ?? false;
                 const base = "lesson-note relative flex h-11 w-full items-center justify-center rounded-md border px-0.5 text-[0.7rem] font-medium text-foreground sm:text-sm";
-                const style = { background: `var(--tone-${subject.tone})` };
+                const style = { "--subject-tone": `var(--tone-${subject.tone})` };
                 const badge = lesson.locked ? (React.createElement(lucide_react_1.Lock, { className: "absolute start-0.5 top-0.5 size-3", "aria-hidden": true })) : null;
                 return onToggleLock ? (React.createElement("button", { key: lesson.id, type: "button", "aria-pressed": lesson.locked, "aria-label": `${subject.name}, יום ${smartbag_1.DAYS[d]}, שיעור ${s + 1}${lesson.locked ? ", נעול" : ""}`, onClick: () => onToggleLock(d, s), style: style, className: `${base} ${lesson.locked ? "border-foreground" : "border-transparent hover:border-foreground/40"} focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring` },
                     badge,
