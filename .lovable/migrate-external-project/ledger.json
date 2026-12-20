@@ -1,0 +1,27 @@
+{
+  "source": "uploaded standalone HTML",
+  "capabilities": [
+    {
+      "capability": "four-station journey, inline illustrations, interactive balancing",
+      "source": "סופי.html",
+      "outcome": "preserve standalone document inside TanStack home",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "database/auth/providers",
+      "source": "no application calls detected; local browser approval only",
+      "outcome": "no migration needed; preserve original behavior",
+      "status": "not applicable",
+      "next_action": null
+    },
+    {
+      "capability": "filter-service injected scripts",
+      "source": "NetFree scripts and iframe",
+      "outcome": "remove unrelated browser injection",
+      "status": "complete",
+      "next_action": null
+    }
+  ],
+  "verification": "Browser exercised journey navigation, balancing proposal, approval and reset; mobile width 390px has no horizontal overflow."
+}
