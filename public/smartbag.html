@@ -1912,7 +1912,7 @@ body{font-family:Heebo,"Noto Sans Hebrew",Arial,sans-serif} .font-display{font-f
 #demo .story-desk-stage>.mb-5>button:first-child:hover{background:color-mix(in oklab,var(--action) 88%,var(--ink));box-shadow:0 3px 6px color-mix(in oklab,var(--stage-shadow) 25%,transparent);}
 #demo .story-desk-stage>.mb-5>button:nth-child(2){border-radius:7px;background:color-mix(in oklab,var(--paper) 82%,transparent);border-color:var(--print-rule);padding:10px 12px;}
 #demo .story-desk-stage>.mb-5>span{background:color-mix(in oklab,var(--paper) 85%,transparent);border:1px solid var(--print-rule);border-radius:5px;font-size:11px;padding:8px 10px;}
-#demo .story-desk-stage>.grid{gap:22px;align-items:stretch;transform:perspective(1800px) rotateX(12deg) rotateZ(3deg) skewX(-2deg);transform-origin:50% 60%;}
+#demo .story-desk-stage>.grid{gap:22px;align-items:stretch;transform:perspective(1800px) rotateX(16deg) rotateZ(9deg) skewX(-3deg) scale(.9);transform-origin:50% 55%;}
 #demo .planner-sheet,#demo .planner-empty{transform:none;border:0;border-radius:0;background:none;box-shadow:none;mix-blend-mode:multiply;color:var(--ink);}
 #demo .planner-sheet{padding:17px 12px 12px;}
 #demo .planner-sheet[aria-label="אחרי"]{transform:none;border:0;}
@@ -1938,6 +1938,14 @@ body{font-family:Heebo,"Noto Sans Hebrew",Arial,sans-serif} .font-display{font-f
 #demo .mt-8.grid.border-t button{border-radius:7px;}
 @media(max-width:1000px) and (min-width:701px){#demo .story-desk-stage{padding:19% 8% 24%;}#demo .story-desk-stage>.mb-5{inset-inline:8%;}#demo .story-desk-stage>.grid{gap:16px;}#demo .planner-sheet{padding-inline:9px;}}
 @media(max-width:700px){#demo .planner-story-header{padding-inline:10px;align-items:start;}#demo>p{padding-inline:10px;font-size:13px;}#demo .story-desk-stage{padding:130px 26px 320px;min-height:0;}#demo .story-desk-scene{object-fit:cover;object-position:center top;border-radius:14px;}#demo .story-desk-stage>.mb-5{top:30px;inset-inline:26px;gap:8px;}#demo .story-desk-stage>.mb-5>span{width:auto;margin:0;}#demo .story-desk-stage>.grid{grid-template-columns:1fr;gap:22px;transform:none;}#demo .planner-sheet,#demo .planner-sheet[aria-label="אחרי"],#demo .planner-empty{transform:none;}#demo .planner-sheet{padding:15px 10px;}#demo .lesson-note{font-size:11px;min-height:40px;height:40px;}#demo .planner-empty{min-height:240px;padding:22px 18px;gap:12px;}#demo .planner-story-picture{width:106px;height:90px;}#demo .planner-supplies{margin-inline:10px;padding:16px;}#demo .mt-8.grid.border-t{margin-inline:10px;}}
+
+
+/* A single brief entrance per station: no loops or additional libraries. */
+@keyframes station-soft-entry{from{opacity:.35;translate:0 8px;}to{opacity:1;translate:0 0;}}
+.scene{animation:station-soft-entry .48s cubic-bezier(.2,.7,.2,1) both;}
+.scene .scene-text>* , .scene .scene-figure{animation:none;}
+@media(max-width:700px){#demo .story-desk-stage>.grid{transform:rotate(2deg) scale(.96);transform-origin:center;}}
+@media(prefers-reduced-motion:reduce){.scene,.scene .scene-text>*,.scene .scene-figure{animation:none;} .scene-parallax,.scene-numeral{transform:none;transition:none;}}
 
 </style></head><body><div id="root"></div><script>/*
  React v16.0.0

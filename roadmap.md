@@ -1,4 +1,4 @@
 # Current work
-- [x] Integrate both timetables into the desk with a shared perspective, paper texture and soft contact shadows.
-- [x] Refine the desk controls, equipment panel and result presentation without changing planner logic.
-- [x] Check proposal, locks, approval and reset on desktop, plus phone readability.
+- [x] Add one short, gentle entrance to each station with reduced-motion support.
+- [x] Tilt the timetables further and expose more desk illustration.
+- [x] Verify all four stations and desk readability on desktop and phone.
