@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>SmartBag</title><link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&amp;family=Heebo:wght@400;500;700&amp;display=swap" rel="stylesheet"/><style>/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>SmartBag</title><link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&amp;family=Heebo:wght@400;500;700&amp;family=Amatic+SC:wght@400;700&amp;family=Gveret+Levin&amp;display=swap" rel="stylesheet"/><style>/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
 @layer properties;
 @layer theme, base, components, utilities;
 @layer theme {
@@ -1947,7 +1947,170 @@ body{font-family:Heebo,"Noto Sans Hebrew",Arial,sans-serif} .font-display{font-f
 @media(max-width:700px){#demo .story-desk-stage>.grid{transform:rotate(2deg) scale(.96);transform-origin:center;}}
 @media(prefers-reduced-motion:reduce){.scene,.scene .scene-text>*,.scene .scene-figure{animation:none;} .scene-parallax,.scene-numeral{transform:none;transition:none;}}
 
-</style></head><body><div id="root"></div><script>/*
+
+/* ===================================================================
+   Chalk on the desk — the balance timetables are drawn in chalk
+   directly onto the wooden desk (no paper, no sticker edges).
+   Presentation only; scoped to #demo, planner logic untouched.
+   =================================================================== */
+#demo .story-desk-stage{
+  --chalk:oklch(.975 .012 95);
+  --chalk-dim:oklch(.93 .02 95);
+  --chalk-coral:oklch(.7 .15 35);
+  --chalk-dent:oklch(.33 .05 55);
+  --chalk-hand:"Gveret Levin","Amatic SC","Heebo",cursive;
+  --chalk-title:"Amatic SC","Gveret Levin","Heebo",cursive;
+  /* pigmented chalk sticks, one per subject tone */
+  --tone-1:oklch(.78 .12 60);  --tone-2:oklch(.76 .12 155);
+  --tone-3:oklch(.9 .13 95);   --tone-4:oklch(.74 .11 300);
+  --tone-5:oklch(.77 .1 225);  --tone-6:oklch(.74 .13 15);
+  --tone-7:oklch(.79 .1 185);  --tone-8:oklch(.84 .09 65);
+}
+
+/* the drawing itself: grain + wobble + a faint dent where chalk sits on wood */
+#demo .planner-sheet,#demo .planner-empty{
+  mix-blend-mode:normal;
+  color:var(--chalk);
+  font-family:var(--chalk-hand);
+  filter:url(#chalk-rough)
+         drop-shadow(0 1px 0 color-mix(in oklab,var(--chalk-dent) 62%,transparent))
+         drop-shadow(0 0 1.5px color-mix(in oklab,var(--chalk-dent) 48%,transparent));
+}
+#demo .planner-sheet{padding:20px 12px 14px;}
+
+/* wiped-chalk haze and eraser streaks behind the writing */
+#demo .planner-sheet::after{
+  display:block;content:"";position:absolute;inset:-14px -10px;z-index:-1;pointer-events:none;
+  top:-14px;left:-10px;width:auto;height:auto;rotate:0deg;border:0;
+  background:
+    radial-gradient(55% 45% at 28% 38%,oklch(1 0 0/.17),transparent 72%),
+    radial-gradient(48% 38% at 78% 72%,oklch(1 0 0/.12),transparent 72%),
+    repeating-linear-gradient(98deg,oklch(1 0 0/.055) 0 16px,transparent 16px 34px);
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 48%,transparent 78%);
+  mask-image:radial-gradient(ellipse at center,#000 48%,transparent 78%);
+  filter:blur(7px);
+}
+#demo .planner-sheet::before{
+  font-family:var(--chalk-hand);font-size:15px;letter-spacing:.05em;color:var(--chalk);opacity:.95;margin-bottom:2px;
+}
+
+/* title: "לפני" / "אחרי", with a hand-drawn chalk underline */
+#demo .planner-sheet h4{
+  font-family:var(--chalk-title);font-weight:700;font-size:44px;line-height:1;color:var(--chalk);
+  border:0;padding-bottom:12px;margin-bottom:10px;letter-spacing:.02em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5 C30 2 62 7 100 4 S172 3 198 5' fill='none' stroke='%23f7f1e3' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center bottom/100% 7px no-repeat;
+}
+
+/* the table frame and the day names */
+#demo .planner-sheet>.grid:first-of-type{
+  border:1.6px solid color-mix(in oklab,var(--chalk) 78%,transparent);
+  border-radius:3px 6px 4px 7px/6px 3px 7px 4px;gap:0;background:none;overflow:visible;
+}
+#demo .planner-sheet>.grid:first-of-type>div:nth-child(-n+5){
+  font-family:var(--chalk-title);font-weight:700;font-size:28px;line-height:1;padding:5px 0 3px;color:var(--chalk);
+  border-bottom:1.6px solid color-mix(in oklab,var(--chalk) 70%,transparent);
+}
+#demo .planner-sheet>.grid:first-of-type>div:nth-child(n+6){
+  border-inline-start:1.4px dashed color-mix(in oklab,var(--chalk) 55%,transparent);gap:3px;padding:3px;
+}
+#demo .planner-sheet>.grid:first-of-type>div:nth-child(6){border-inline-start:0;}
+
+/* each lesson = a patch of coloured chalk hatching with the subject written on it */
+#demo .lesson-note{
+  font-family:var(--chalk-hand);font-weight:400;font-size:15px;line-height:1.1;height:38px;min-height:38px;
+  color:var(--chalk);text-shadow:0 1px 1px color-mix(in oklab,var(--chalk-dent) 70%,transparent),0 0 3px color-mix(in oklab,var(--chalk-dent) 35%,transparent);
+  background-color:color-mix(in oklab,var(--subject-tone) 20%,transparent);
+  background-image:repeating-linear-gradient(118deg,color-mix(in oklab,var(--subject-tone) 88%,transparent) 0 1.8px,transparent 1.8px 5px);
+  border:1.5px solid color-mix(in oklab,var(--subject-tone) 92%,transparent);
+  border-radius:3px 6px 4px 7px/6px 3px 7px 4px;padding:4px 1px;
+}
+#demo .lesson-note:nth-child(even){border-radius:6px 3px 7px 4px/3px 6px 4px 7px;rotate:.45deg;}
+#demo .lesson-note:nth-child(3n){rotate:-.5deg;}
+#demo .lesson-note[aria-pressed="true"],#demo .lesson-note.border-foreground{
+  border-color:var(--chalk);padding-top:4px;
+  outline:1.4px solid color-mix(in oklab,var(--chalk) 85%,transparent);outline-offset:-5px;
+}
+#demo .lesson-note.border-accent{
+  border:2px solid var(--chalk-coral);box-shadow:0 0 0 1.5px color-mix(in oklab,var(--chalk-coral) 55%,transparent);
+}
+#demo button.lesson-note:hover{border-color:var(--chalk);}
+#demo button.lesson-note:focus-visible{outline:2px dashed var(--chalk);outline-offset:2px;}
+#demo .lesson-note svg{color:var(--chalk);}
+
+/* weight bars drawn as chalk hatching */
+#demo .planner-sheet>.grid:nth-of-type(2){
+  border-top:1.6px dashed color-mix(in oklab,var(--chalk) 65%,transparent);margin-top:14px;padding-top:10px;
+}
+#demo .planner-load-books{
+  --bar:var(--chalk);width:38%;
+  background-color:color-mix(in oklab,var(--bar) 16%,transparent);
+  background-image:repeating-linear-gradient(115deg,color-mix(in oklab,var(--bar) 92%,transparent) 0 1.8px,transparent 1.8px 5px);
+  border:1.5px solid var(--bar);border-bottom-width:2px;border-radius:2px 5px 1px 1px/4px 3px 1px 1px;box-shadow:none;
+}
+#demo .planner-load-books.bg-accent{--bar:var(--chalk-coral);background-color:color-mix(in oklab,var(--bar) 22%,transparent);}
+#demo .planner-sheet .tabular-nums{font-family:var(--chalk-hand);font-size:20px;color:var(--chalk);}
+#demo .planner-sheet .tabular-nums.font-bold{color:var(--chalk-coral);font-weight:400;font-size:23px;}
+#demo .planner-sheet .text-accent{color:var(--chalk-coral);font-family:var(--chalk-hand);font-size:16px;}
+#demo .planner-sheet>p{font-family:var(--chalk-hand);font-size:16px;color:var(--chalk);margin-top:8px;}
+
+/* empty state: a chalk doodle of a balance scale instead of a pasted picture */
+#demo .planner-empty{gap:10px;color:var(--chalk);font-size:19px;line-height:1.6;}
+#demo .planner-empty::before{
+  order:-2;font-family:var(--chalk-title);font-weight:700;font-size:40px;line-height:1.05;color:var(--chalk);max-width:240px;
+}
+#demo .planner-empty::after{
+  content:"";order:-1;display:block;width:150px;height:112px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120' fill='none' stroke='%23f7f1e3' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M80 100 L80 30'/%3E%3Cpath d='M52 108 Q80 98 108 108'/%3E%3Cpath d='M30 45 L130 24'/%3E%3Ccircle cx='80' cy='34' r='3.5'/%3E%3Cpath d='M30 45 L14 80 M30 45 L46 80 M8 80 Q30 95 52 80'/%3E%3Cpath d='M130 24 L114 54 M130 24 L146 54 M108 54 Q130 68 152 54'/%3E%3Cpath d='M18 78 L18 66 L40 66 L40 78 M21 66 L21 60 L37 60 L37 66'/%3E%3Cpath d='M126 50 q4 -9 12 -10 q-1 8 -9 11 z'/%3E%3Cpath d='M70 10 l3 6 M92 8 l-2 7 M60 18 l5 3' stroke='%23f0a58a'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+#demo .planner-empty .planner-story-picture{display:none;}
+
+/* controls: chalkboard-green tags with a chalk-line frame */
+#demo .story-desk-stage>.mb-5>button{font-family:var(--chalk-hand);font-size:16px;letter-spacing:.01em;}
+#demo .story-desk-stage>.mb-5>button:first-child{
+  background:color-mix(in oklab,var(--action) 94%,black);color:var(--chalk);
+  border:1.5px solid color-mix(in oklab,var(--chalk) 55%,transparent);border-radius:6px 9px 7px 10px/9px 6px 10px 7px;
+  outline:1px dashed color-mix(in oklab,var(--chalk) 45%,transparent);outline-offset:-5px;
+}
+#demo .story-desk-stage>.mb-5>button:nth-child(2){
+  font-size:14px;color:var(--ink);border-radius:9px 6px 10px 7px/6px 9px 7px 10px;
+  background:color-mix(in oklab,var(--paper) 78%,transparent);border:1.5px dashed color-mix(in oklab,var(--ink) 40%,transparent);
+}
+#demo .story-desk-stage>.mb-5>span{
+  font-family:var(--chalk-hand);font-size:13px;color:var(--chalk);
+  background:color-mix(in oklab,var(--action) 90%,black);border:1px solid color-mix(in oklab,var(--chalk) 35%,transparent);
+  border-radius:6px 8px 6px 9px/8px 6px 9px 6px;outline:1px dashed color-mix(in oklab,var(--chalk) 35%,transparent);outline-offset:-3px;
+  padding:8px 12px;rotate:-.8deg;
+}
+#demo .story-desk-stage>.mb-5>span strong{color:var(--chalk);font-weight:400;font-size:15px;}
+
+/* a stub of chalk resting on the desk */
+#demo .story-desk-stage::after{
+  z-index:2;content:"";position:absolute;bottom:27%;left:30%;width:76px;height:16px;border-radius:6px 4px 4px 6px;
+  background:linear-gradient(180deg,oklch(1 0 0),oklch(.92 .015 90) 70%,oklch(.84 .02 80));
+  transform:rotate(-14deg) skewX(-18deg);pointer-events:none;
+  box-shadow:0 6px 5px -2px oklch(.3 .05 55/.55),0 0 0 1px oklch(.55 .05 70/.35),-10px 2px 14px oklch(1 0 0/.55);
+  mask-image:linear-gradient(90deg,#000 88%,rgba(0,0,0,.5));
+}
+
+/* writing-in: the "after" table is chalked on right-to-left */
+@keyframes chalk-write{from{clip-path:inset(-12px -12px -12px 100%);}to{clip-path:inset(-12px);}}
+#demo .planner-sheet[aria-label="אחרי"]{animation:chalk-write .95s cubic-bezier(.45,.05,.3,1) both;}
+@media(prefers-reduced-motion:reduce){#demo .planner-sheet[aria-label="אחרי"]{animation:none;}}
+
+@media(max-width:700px){
+  #demo .planner-sheet h4{font-size:38px;}
+  #demo .lesson-note{font-size:11.5px;letter-spacing:-.02em;overflow-wrap:normal;hyphens:none;word-break:keep-all;}
+  #demo .planner-empty::before{font-size:34px;}
+  #demo .story-desk-stage::after{display:none;}
+}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="chalk-rough" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.07 0.09" numOctaves="2" seed="11" result="wob"/>
+<feDisplacementMap in="SourceGraphic" in2="wob" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="shaky"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="grain"/>
+<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.6 0 0 0 -0.5" result="powder"/>
+<feComposite in="shaky" in2="powder" operator="in"/>
+</filter></defs></svg><div id="root"></div><script>/*
  React v16.0.0
  react.production.min.js
 
